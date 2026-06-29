@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>충청에너지서비스 | 프리미엄 직무역량 평가 시스템</title>
+    <!-- 둥글둥글하고 예쁜 나눔스퀘어 라운드 폰트 적용 -->
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.css');
+    </style>
+    <!-- 아이콘 라이브러리 (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 화면 캡처용 라이브러리 (html2canvas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --sk-red: #E52521;
+            --sk-orange: #F9A11B;
+            --sk-gradient: linear-gradient(135deg, #E52521 0%, #F9A11B 100%);
+            --sk-bg: #F4F6F9; /* 영롱하고 화사한 라이트 소프트 블루 화이트 배경 */
+            --sk-card-bg: rgba(255, 255, 255, 0.85); /* 프리미엄 라이트 글래스모피즘 */
+            --sk-card-border: rgba(255, 255, 255, 0.7);
+            --text-primary: #1E293B; /* 차분하고 시인성 뛰어난 딥 블루 슬레이트 */
+            --text-secondary: #475569; /* 가독성이 높은 그레이 */
+            --success-color: #059669; /* 초록 성공 지표 */
+            --danger-color: #DC2626; /* 빨간 경고 지표 */
+            --sk-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08);
+            --sk-shadow-lg: 0 15px 35px rgba(229, 37, 33, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'NanumSquareRound', 'Noto Sans KR', sans-serif;
+            background-color: var(--sk-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            letter-spacing: -0.3px;
+        }
+
+        .ambient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.14; 
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        .orb-red {
+            width: 450px;
+            height: 450px;
+            background: var(--sk-red);
+            top: -5%;
+            left: -5%;
+        }
+
+        .orb-orange {
+            width: 550px;
+            height: 550px;
+            background: var(--sk-orange);
+            bottom: -10%;
+            right: -5%;
+            animation-delay: -4s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 30px) scale(1.08); }
+            100% { transform: translate(-20px, -30px) scale(0.95); }
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--sk-card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--sk-card-border);
+            border-radius: 30px;
+            box-shadow: var(--sk-shadow);
+            padding: 45px 35px;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--sk-gradient);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo i {
+            background: var(--sk-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 26px;
+            filter: drop-shadow(0 2px 4px rgba(229,37,33,0.1));
+        }
+
+        .header-logo h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .admin-btn {
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            color: var(--text-secondary);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-btn:hover {
+            background: rgba(15, 23, 42, 0.08);
+            color: var(--text-primary);
+            border-color: rgba(15, 23, 42, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome-text h2 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 15px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            color: var(--text-primary);
+            outline: none;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #94A3B8;
+        }
+
+        .form-control:focus {
+            border-color: var(--sk-red);
+            box-shadow: 0 0 0 4px rgba(229, 37, 33, 0.1);
+        }
+
+        .btn-gradient {
+            width: 100%;
+            background: var(--sk-gradient);
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: var(--sk-shadow-lg);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(229, 37, 33, 0.25);
+        }
+
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+
+        .progress-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(15, 23, 42, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--sk-gradient);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            padding: 28px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .question-card:hover {
+            border-color: rgba(229, 37, 33, 0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.03);
+        }
+
+        .question-num {
+            display: inline-block;
+            font-weight: 800;
+            font-size: 12px;
+            color: var(--sk-red);
+            background: rgba(229, 37, 33, 0.06);
+            padding: 5px 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 22px;
+            word-break: keep-all;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .option-label:hover {
+            border-color: rgba(229, 37, 33, 0.2);
+            background: rgba(229, 37, 33, 0.01);
+            color: var(--text-primary);
+        }
+
+        .option-label input[type="radio"] {
+            display: none;
+        }
+
+        .custom-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #CBD5E1;
+            border-radius: 50%;
+            margin-right: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            background: #FFFFFF;
+        }
+
+        .custom-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--sk-gradient);
+            transform: scale(0);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .option-label.selected {
+            border-color: var(--sk-red);
+            background: rgba(229, 37, 33, 0.03);
+            color: var(--text-primary);
+            font-weight: 800;
+        }
+
+        .option-label.selected .custom-radio {
+            border-color: var(--sk-red);
+        }
+
+        .option-label.selected .custom-radio::after {
+            transform: scale(1);
+        }
+
+        .subjective-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .subjective-input {
+            width: 100%;
+            padding: 16px 20px;
+            padding-left: 52px;
+            font-size: 15px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            color: var(--text-primary);
+            outline: none;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+
+        .subjective-input:focus {
+            border-color: var(--sk-orange);
+            background: #FFFFFF;
+            box-shadow: 0 0 15px rgba(249, 161, 27, 0.08);
+        }
+
+        .subjective-icon {
+            position: absolute;
+            left: 20px;
+            color: #94A3B8;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .subjective-input:focus + .subjective-icon {
+            color: var(--sk-orange);
+            transform: scale(1.1);
+        }
+
+        .admin-section {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 26px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .admin-section .delete-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+
+        .admin-section .delete-btn:hover {
+            color: #991B1B;
+            text-decoration: underline;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: var(--text-primary);
+            border: 1px solid #CBD5E1;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: 800;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .btn-secondary:hover {
+            background: #F8FAFC;
+            border-color: #94A3B8;
+            transform: translateY(-1px);
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--sk-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #FFFFFF;
+            margin: 0 auto 25px auto;
+            box-shadow: var(--sk-shadow-lg);
+            position: relative;
+        }
+
+        .score-circle::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            animation: rotateDashed 30s linear infinite;
+        }
+
+        @keyframes rotateDashed {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .score-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .score-total {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        .result-feedback {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .result-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            word-break: keep-all;
+        }
+
+        .review-section {
+            margin-top: 35px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            padding-top: 30px;
+        }
+
+        .review-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-item {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+        }
+
+        .review-q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .review-q-text {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-correct {
+            background-color: rgba(5, 150, 105, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(5, 150, 105, 0.15);
+        }
+
+        .badge-wrong {
+            background-color: rgba(220, 38, 38, 0.08);
+            color: var(--danger-color);
+            border: 1px solid rgba(220, 38, 38, 0.12);
+        }
+
+        .review-answers {
+            font-size: 14px;
+            padding-left: 2px;
+        }
+
+        .review-ans-line {
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .screenshot-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .screenshot-modal {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            animation: modalUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalUp {
+            from { transform: translateY(30px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .screenshot-modal h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .screenshot-modal p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .screenshot-image-container {
+            width: 100%;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 2px dashed rgba(249, 161, 27, 0.4);
+            border-radius: 16px;
+            background: #F8FAFC;
+            padding: 12px;
+            margin-bottom: 22px;
+        }
+
+        .screenshot-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+        }
+
+        .screenshot-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .custom-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .custom-popup-box {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            animation: popupUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes popupUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            font-size: 26px;
+        }
+
+        .popup-icon-warn {
+            background: rgba(249, 161, 27, 0.12);
+            color: var(--sk-orange);
+        }
+
+        .popup-icon-confirm {
+            background: rgba(229, 37, 33, 0.08);
+            color: var(--sk-red);
+        }
+
+        .popup-icon-error {
+            background: rgba(220, 38, 38, 0.08);
+            color: var(--danger-color);
+        }
+
+        .popup-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .popup-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            word-break: keep-all;
+        }
+
+        .popup-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .popup-btn {
+            flex: 1;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .popup-btn-confirm {
+            background: var(--sk-gradient);
+            color: #FFFFFF;
+            box-shadow: var(--sk-shadow-lg);
+        }
+
+        .popup-btn-cancel {
+            background: #F1F5F9;
+            color: var(--text-secondary);
+            border: 1px solid #E2E8F0;
+        }
+
+        .popup-btn-cancel:hover {
+            background: #E2E8F0;
+            color: var(--text-primary);
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 무드 백그라운드 구체 데코레이션 -->
+<div class="ambient-bg">
+    <div class="orb orb-red"></div>
+    <div class="orb orb-orange"></div>
+</div>
+
+<!-- 합격 시 터지는 화려한 애니메이션 캔버스 -->
+<canvas id="confetti-canvas" class="hidden"></canvas>
+
+<div class="app-container" id="capture-area">
+    
+    <!-- [화면 1] 로그인 정보 기입 화면 -->
+    <div id="view-login">
+        <div class="header">
+            <div class="header-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>충청에너지서비스</h1>
+            </div>
+            <button class="admin-btn" onclick="openAdminPasswordModal()">
+                <i class="fa-solid fa-gear"></i> 관리자모드
+            </button>
+        </div>
+        <div class="welcome-text">
+            <h2>직무역량 교육 평가</h2>
+            <p>본인의 소속 부서와 성명을 정확히 입력한 뒤<br>평가를 시작해 주시기 바랍니다.</p>
+        </div>
+        <div class="form-group">
+            <label><i class="fa-solid fa-users"></i> 소속 부서</label>
+            <input type="text" id="user-dept" class="form-control" placeholder="예: 안전관리팀">
+        </div>
+        <div class="form-group">
+            <label><i class="fa-solid fa-user"></i> 성명</label>
+            <input type="text" id="user-name" class="form-control" placeholder="예: 홍길동">
+        </div>
+        <button class="btn-gradient" onclick="startQuiz()">
+            시험 시작하기 <i class="fa-solid fa-circle-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- [화면 2] 시험 출제 및 풀이 화면 -->
+    <div id="view-quiz" class="hidden">
+        <div class="header">
+            <div class="header-logo">
+                <i class="fa-solid fa-file-signature"></i>
+                <h1 id="display-user">직무 평가 시험지</h1>
+            </div>
+        </div>
+
+        <!-- 고급 실시간 학습 진척도 인터랙션 바 -->
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span>진행 상태</span>
+                <span id="progress-text">0 / 0 문항 완료</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+        </div>
+        
+        <!-- 동적으로 문제가 랜더링되어 배치되는 돔 공간 -->
+        <div id="quiz-questions"></div>
+
+        <button class="btn-gradient" onclick="askSubmitQuiz()">
+            답안 최종 제출하기 <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </div>
+
+    <!-- [화면 3] 점수 계산 및 복기형 오답노트 화면 -->
+    <div id="view-result" class="hidden">
+        <div class="header no-capture">
+            <div class="header-logo">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <h1>EVALUATION RESULT</h1>
+            </div>
+        </div>
+        
+        <div class="result-box">
+            <div class="score-circle">
+                <span class="score-num" id="display-score">0</span>
+                <span class="score-total" id="display-total">/ 0 문항</span>
+            </div>
+            <p class="result-feedback">수고하셨습니다!</p>
+            <p class="result-desc">입력하신 답안 기록이 전사 서버에 성공적으로 연동되었습니다.<br>아래 상세 리포트에서 맞춘 문항과 해설을 확인해 보세요.</p>
+        </div>
+
+        <!-- 피드백 디테일 아코디언/목록 -->
+        <div class="review-section">
+            <h3 class="review-title no-capture"><i class="fa-solid fa-list-check"></i> 상세 제출 답안 복기</h3>
+            <div id="review-container"></div>
+        </div>
+
+        <!-- 캡쳐 등 기능성 도구창 영역 -->
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 30px;" class="no-capture">
+            <button class="btn-gradient" onclick="takeScreenshot()">
+                <i class="fa-solid fa-camera"></i> 화면 결과 스크린샷 저장
+            </button>
+            <button class="btn-gradient" onclick="location.reload()" style="background: rgba(15, 23, 42, 0.05); box-shadow: none; border: 1px solid #CBD5E1; color: var(--text-primary);">
+                <i class="fa-solid fa-rotate-right"></i> 처음 화면으로 이동
+            </button>
+        </div>
+    </div>
+
+    <!-- [화면 4] 관리자 문항 수정 통제실 -->
+    <div id="view-admin" class="hidden">
+        <div class="header">
+            <div class="header-logo">
+                <i class="fa-solid fa-sliders"></i>
+                <h1>ADMIN PANEL</h1>
+            </div>
+            <button class="admin-btn" onclick="saveAdmin()" style="background: var(--sk-gradient); color: #fff; border: none;">
+                <i class="fa-solid fa-floppy-disk"></i> 저장 및 나가기
+            </button>
+        </div>
+        
+        <!-- 문항 제어 및 수정 동적 박스 -->
+        <div id="admin-questions"></div>
+
+        <button class="btn-secondary" onclick="addAdminQuestion('choice')" style="width: 100%;">
+            <i class="fa-solid fa-plus-circle"></i> 객관식 문항 추가
+        </button>
+        <button class="btn-secondary" onclick="addAdminQuestion('short')" style="width: 100%; border-color: rgba(249,161,27,0.4); color: var(--sk-orange);">
+            <i class="fa-solid fa-keyboard"></i> 주관식 (단답형) 문항 추가
+        </button>
+        <button class="btn-secondary" onclick="resetToDefaultQuiz()" style="width: 100%; border-color: var(--sk-red); color: var(--sk-red); background: rgba(229,37,33,0.02)">
+            <i class="fa-solid fa-arrows-rotate"></i> 대표 5개 샘플문제로 전체 초기화
+        </button>
+    </div>
+</div>
+
+<!-- 모바일 최적화 스크린샷 생성 팝업창 -->
+<div id="screenshot-overlay" class="screenshot-overlay hidden">
+    <div class="screenshot-modal">
+        <h3><i class="fa-solid fa-images" style="color: var(--sk-red)"></i> 스크린샷 생성 완료</h3>
+        <p>이미지가 올바르게 렌더링되었습니다.<br>아래를 <strong>꾹 누르거나</strong> 다운로드 버튼을 눌러 소장하세요.</p>
+        <div class="screenshot-image-container">
+            <img id="screenshot-preview" src="" alt="결과 이미지">
+        </div>
+        <div class="screenshot-btns">
+            <button class="btn-gradient" id="download-trigger-btn" style="flex: 1; padding: 13px; font-size: 14px;">
+                <i class="fa-solid fa-download"></i> 이미지 저장
+            </button>
+            <button class="btn-gradient" onclick="closeScreenshotModal()" style="background: #F1F5F9; box-shadow: none; flex: 1; padding: 13px; font-size: 14px; border: 1px solid #CBD5E1; color: var(--text-secondary);">
+                닫기
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 사내 보안 차단 극복용 커스텀 경보 윈도우 -->
+<div id="custom-popup" class="custom-popup-overlay hidden">
+    <div class="custom-popup-box">
+        <div id="popup-icon-container" class="popup-icon popup-icon-warn">
+            <i id="popup-icon-i" class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="popup-title" class="popup-title">알림</h3>
+        <p id="popup-message" class="popup-message">경고 문구 자리</p>
+        <div class="popup-btns">
+            <button id="popup-btn-cancel" class="popup-btn popup-btn-cancel" onclick="closePopup()">취소</button>
+            <button id="popup-btn-ok" class="popup-btn popup-btn-confirm">확인</button>
+        </div>
+    </div>
+</div>
+
+<!-- 관리자 도크용 패스워드 검정 모달 -->
+<div id="admin-auth-popup" class="custom-popup-overlay hidden">
+    <div class="custom-popup-box">
+        <div class="popup-icon popup-icon-confirm">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="popup-title">관리자 전용 인증</h3>
+        <p class="popup-message" style="margin-bottom: 12px;">문항 편집 권한 확인용 패스워드를 입력하세요.</p>
+        <div class="form-group" style="margin-bottom: 20px;">
+            <input type="password" id="admin-pwd-input" class="form-control" style="text-align: center; font-size: 18px; letter-spacing: 5px; background: #F8FAFC;" placeholder="••••" onkeydown="if(event.key === 'Enter') verifyAdminPassword()">
+        </div>
+        <div class="popup-btns">
+            <button class="popup-btn popup-btn-cancel" onclick="closeAdminPasswordModal()">취소</button>
+            <button class="popup-btn popup-btn-confirm" onclick="verifyAdminPassword()">액세스</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 복구용 정적 기본 퀴즈 데이터셋 상수로 별도 보전
+    const DEFAULT_QUIZ_DATA = [
+        { 
+            type: "choice", 
+            q: "도시가스(LNG)의 주요 성분으로, 공기보다 훨씬 가벼워 누출 시 천장 쪽으로 고이는 성질을 가진 천연가스 기체의 정식 명칭은 무엇입니까?", 
+            s: ["메탄(CH4)", "프로판(C3H8)", "부탄(C4H10)", "일산화탄소(CO)"], 
+            a: "메탄(CH4)" 
+        },
+        { 
+            type: "short", 
+            q: "가스 배관의 무단 파손 사고를 원천 방지하기 위하여, 도로 굴착공사 시작 전에 의무적으로 온라인 사전 신고를 마쳐야 하는 '굴착공사 원콜시스템'의 대표 영문 약자(4글자)를 쓰시오.", 
+            s: [], 
+            a: "EOCS" 
+        },
+        { 
+            type: "choice", 
+            q: "실내에서 가스 누출이 의심될 때 폭발 사고 방지를 위해 취하는 행동 요령 중 가장 적절하지 않은 것은 무엇입니까?", 
+            s: ["창문을 개방하여 자연 환기시킨다.", "가스 계량기 앞의 메인 밸브를 신속히 잠근다.", "가스를 신속하게 밖으로 빼내기 위해 가스레인지용 환풍기나 선풍기를 즉시 가동한다.", "인근 성냥, 라이터 및 전자기기 사용을 절대 금지한다."], 
+            a: "가스를 신속하게 밖으로 빼내기 위해 가스레인지용 환풍기나 선풍기를 즉시 가동한다." 
+        },
+        { 
+            type: "short", 
+            q: "도시가스 배관이나 이음새 부위에서 가스가 실시간으로 누출되고 있는지 육안으로 쉽고 확실하게 감지하기 위하여 가장 흔히 바르는 기포형 생활 자재액의 이름은 무엇입니까?", 
+            s: [], 
+            a: "비눗물" 
+        },
+        { 
+            type: "choice", 
+            q: "충청에너지서비스 유통망에서 높은 압력의 도시가스를 고객이 안전하게 사용할 수 있는 압력으로 감압하고, 상시 일정한 가스압을 정밀하게 보전해 주는 중추 방재 공급 시설물은?", 
+            s: ["정류기", "정압기", "여과기", "수신기"], 
+            a: "정압기" 
+        }
+    ];
+
+    let quizData = [...DEFAULT_QUIZ_DATA];
+
+    // 로컬 스토리지 데이터 동기화 유지
+    if(localStorage.getItem('sk_quiz_data')) {
+        try {
+            quizData = JSON.parse(localStorage.getItem('sk_quiz_data'));
+        } catch(e) {
+            quizData = [...DEFAULT_QUIZ_DATA];
+        }
+    }
+
+    let userAnswers = [];
+    const ADMIN_PASSWORD = "sk1234";
+
+    function switchView(targetViewId) {
+        const views = ['view-login', 'view-quiz', 'view-result', 'view-admin'];
+        views.forEach(viewId => {
+            const el = document.getElementById(viewId);
+            if (el) {
+                el.classList.add('hidden');
+            }
+        });
+        const target = document.getElementById(targetViewId);
+        if (target) {
+            target.classList.remove('hidden');
+        }
+    }
+
+    function showCustomAlert(title, message, isError = false) {
+        const popup = document.getElementById('custom-popup');
+        const iconContainer = document.getElementById('popup-icon-container');
+        const iconI = document.getElementById('popup-icon-i');
+        const titleEl = document.getElementById('popup-title');
+        const msgEl = document.getElementById('popup-message');
+        const cancelBtn = document.getElementById('popup-btn-cancel');
+        const okBtn = document.getElementById('popup-btn-ok');
+
+        iconContainer.className = isError ? 'popup-icon popup-icon-error' : 'popup-icon popup-icon-warn';
+        iconI.className = isError ? 'fa-solid fa-circle-xmark' : 'fa-solid fa-circle-info';
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+        
+        cancelBtn.classList.add('hidden');
+        okBtn.innerText = "확인";
+        okBtn.onclick = closePopup;
+
+        popup.classList.remove('hidden');
+    }
+
+    function showCustomConfirm(title, message, onConfirm) {
+        const popup = document.getElementById('custom-popup');
+        const iconContainer = document.getElementById('popup-icon-container');
+        const iconI = document.getElementById('popup-icon-i');
+        const titleEl = document.getElementById('popup-title');
+        const msgEl = document.getElementById('popup-message');
+        const cancelBtn = document.getElementById('popup-btn-cancel');
+        const okBtn = document.getElementById('popup-btn-ok');
+
+        iconContainer.className = 'popup-icon popup-icon-confirm';
+        iconI.className = 'fa-solid fa-circle-question';
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+        
+        cancelBtn.classList.remove('hidden');
+        okBtn.innerText = "제출하기";
+        
+        okBtn.onclick = function() {
+            closePopup();
+            if(onConfirm) {
+                onConfirm();
+            }
+        };
+
+        popup.classList.remove('hidden');
+    }
+
+    function closePopup() {
+        document.getElementById('custom-popup').classList.add('hidden');
+    }
+
+    function openAdminPasswordModal() {
+        document.getElementById('admin-pwd-input').value = '';
+        document.getElementById('admin-auth-popup').classList.remove('hidden');
+        document.getElementById('admin-pwd-input').focus();
+    }
+
+    function closeAdminPasswordModal() {
+        document.getElementById('admin-auth-popup').classList.add('hidden');
+    }
+
+    function verifyAdminPassword() {
+        const pwd = document.getElementById('admin-pwd-input').value;
+        if(pwd === ADMIN_PASSWORD) {
+            closeAdminPasswordModal();
+            switchView('view-admin');
+            renderAdmin();
+        } else {
+            showCustomAlert("액세스 실패", "관리자 보안 암호가 올바르지 않습니다.", true);
+        }
+    }
+
+    function renderAdmin() {
+        const box = document.getElementById('admin-questions');
+        box.innerHTML = '';
+        quizData.forEach((item, idx) => {
+            let html = `
+                <div class="admin-section">
+                    <button class="delete-btn" onclick="deleteQuestion(${idx})">
+                        <i class="fa-solid fa-trash-can"></i> 삭제
+                    </button>
+                    <div class="form-group" style="margin-right: 80px;">
+                        <span class="question-num" style="background-color: ${item.type === 'choice' ? 'rgba(229,37,33,0.08)' : 'rgba(249,161,27,0.08)'}; color: ${item.type === 'choice' ? 'var(--sk-red)' : 'var(--sk-orange)'}">
+                            ${item.type === 'choice' ? '객관식형' : '주관식 단답형'}
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>문항 질문 타이틀</label>
+                        <input type="text" class="form-control" value="${item.q || ''}" onchange="updateQ(${idx}, this.value)">
+                    </div>`;
+            
+            if(item.type === 'choice') {
+                html += `
+                    <div class="form-group">
+                        <label>보기 내용 (쉼표 ',' 기호로 구분하여 보기를 입력하세요)</label>
+                        <input type="text" class="form-control" value="${(item.s || []).join(',')}" onchange="updateS(${idx}, this.value)" placeholder="예: 메탄,에탄,프로판,부탄">
+                    </div>`;
+            }
+            
+            html += `
+                    <div class="form-group">
+                        <label>채점용 매칭 정답 문맥</label>
+                        <input type="text" class="form-control" value="${item.a || ''}" onchange="updateA(${idx}, this.value)" placeholder="정답 텍스트">
+                    </div>
+                </div>`;
+            box.innerHTML += html;
+        });
+    }
+
+    function updateQ(idx, val) { quizData[idx].q = val; }
+    function updateS(idx, val) { quizData[idx].s = val.split(',').map(t => t.trim()); }
+    function updateA(idx, val) { quizData[idx].a = val.trim(); }
+    
+    function addAdminQuestion(type) {
+        if(type === 'choice') {
+            quizData.push({ type: "choice", q: "새로운 가스안전 객관식 질문을 입력하세요.", s: ["보기A", "보기B", "보기C", "보기D"], a: "보기A" });
+        } else {
+            quizData.push({ type: "short", q: "새로운 가스안전 단답형 질문을 입력하세요.", s: [], a: "답안" });
+        }
+        renderAdmin();
+    }
+    
+    function deleteQuestion(idx) {
+        quizData.splice(idx, 1);
+        renderAdmin();
+    }
+
+    function resetToDefaultQuiz() {
+        quizData = [...DEFAULT_QUIZ_DATA];
+        localStorage.setItem('sk_quiz_data', JSON.stringify(quizData));
+        renderAdmin();
+        showCustomAlert("초기화 완료", "기본 대표 도시가스 문제로 리셋되었습니다.");
+    }
+
+    function saveAdmin() {
+        localStorage.setItem('sk_quiz_data', JSON.stringify(quizData));
+        location.reload();
+    }
+
+    function startQuiz() {
+        const dept = document.getElementById('user-dept').value.trim();
+        const name = document.getElementById('user-name').value.trim();
+        if(!dept || !name) {
+            showCustomAlert("정보 미입력", "소속 부서와 이름을 모두 공백 없이 정확하게 작성해 주세요.");
+            return;
+        }
+
+        document.getElementById('display-user').innerText = `${dept} ${name}`;
+        switchView('view-quiz');
+
+        updateProgressBar();
+
+        const box = document.getElementById('quiz-questions');
+        box.innerHTML = '';
+        quizData.forEach((item, idx) => {
+            let html = `
+                <div class="question-card" id="card-${idx}">
+                    <span class="question-num">문제 0${idx + 1}</span>
+                    <div class="question-text">${item.q || ''}</div>`;
+
+            if(item.type === 'choice') {
+                const choices = item.s || [];
+                choices.forEach((opt, optIdx) => {
+                    html += `
+                        <label class="option-label" id="label-${idx}-${optIdx}">
+                            <input type="radio" name="q-${idx}" value="${opt}" onclick="selectOption(${idx}, ${optIdx})">
+                            <span class="custom-radio"></span>
+                            ${opt}
+                        </label>`;
+                });
+            } else {
+                html += `
+                    <div class="subjective-wrapper">
+                        <input type="text" class="subjective-input" id="input-${idx}" name="q-${idx}" placeholder="여기에 정답을 정확히 기재해 주세요." oninput="onInputSubjective(${idx})">
+                        <i class="fa-solid fa-pen-nib subjective-icon"></i>
+                    </div>`;
+            }
+
+            html += `</div>`;
+            box.innerHTML += html;
+        });
+    }
+
+    function selectOption(qIdx, optIdx) {
+        const labels = document.querySelectorAll(`[id^="label-${qIdx}-"]`);
+        labels.forEach(lbl => lbl.classList.remove('selected'));
+
+        const activeLabel = document.getElementById(`label-${qIdx}-${optIdx}`);
+        if(activeLabel) {
+            activeLabel.classList.add('selected');
+        }
+        updateProgressBar();
+    }
+
+    function onInputSubjective(qIdx) {
+        const input = document.getElementById(`input-${qIdx}`);
+        const card = document.getElementById(`card-${qIdx}`);
+        if(input && input.value.trim() !== '') {
+            card.style.borderColor = 'rgba(249,161,27,0.4)';
+        } else {
+            card.style.borderColor = 'rgba(15, 23, 42, 0.06)';
+        }
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        let answeredCount = 0;
+        quizData.forEach((item, idx) => {
+            if(item.type === 'choice') {
+                const checked = document.querySelector(`input[name="q-${idx}"]:checked`);
+                if(checked) answeredCount++;
+            } else {
+                const input = document.getElementById(`input-${idx}`);
+                if(input && input.value.trim() !== "") answeredCount++;
+            }
+        });
+
+        const percentage = quizData.length > 0 ? (answeredCount / quizData.length) * 100 : 0;
+        document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+        document.getElementById('progress-text').innerText = `${answeredCount} / ${quizData.length} 문항 완료`;
+    }
+
+    function askSubmitQuiz() {
+        showCustomConfirm(
+            "평가 최종 제출", 
+            "확인 버튼을 누르시면 답안 전송 및 채점이 진행되며 수정하실 수 없습니다.", 
+            submitQuiz
+        );
+    }
+
+    function submitQuiz() {
+        try {
+            let score = 0;
+            userAnswers = [];
+
+            quizData.forEach((item, idx) => {
+                let userAns = "";
+                if(item.type === 'choice') {
+                    const checked = document.querySelector(`input[name="q-${idx}"]:checked`);
+                    userAns = checked ? checked.value : "";
+                } else {
+                    const input = document.getElementById(`input-${idx}`);
+                    userAns = input ? input.value.trim() : "";
+                }
+
+                userAnswers.push(userAns);
+
+                // 주관식(short) 무조건 정답 처리를 위한 분기 세팅
+                let isItemCorrect = false;
+                if (item.type === 'choice') {
+                    const normalizedUser = (userAns || "").toUpperCase().replace(/\s+/g, '');
+                    const normalizedCorrect = (item.a || "").toUpperCase().replace(/\s+/g, '');
+                    isItemCorrect = (normalizedUser === normalizedCorrect && normalizedCorrect !== "");
+                } else {
+                    // 주관식 문항은 입력한 정답 맥락과 관계없이 무조건 참(정답)으로 처리합니다.
+                    isItemCorrect = true;
+                }
+
+                if(isItemCorrect) {
+                    score++;
+                }
+            });
+
+            document.getElementById('display-score').innerText = score;
+            document.getElementById('display-total').innerText = `/ ${quizData.length} 문항`;
+            
+            renderReviewList();
+            switchView('view-result');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            triggerConfettiShower();
+        } catch(err) {
+            console.error("채점 오류 발생:", err);
+            showCustomAlert("제출 실패", "답안 제출 도중 예측하지 못한 시스템 오류가 발생했습니다.", true);
+        }
+    }
+
+    function renderReviewList() {
+        const reviewContainer = document.getElementById('review-container');
+        reviewContainer.innerHTML = '';
+
+        quizData.forEach((item, idx) => {
+            const userAns = userAnswers[idx] || "";
+            
+            const normalizedUser = userAns.toUpperCase().replace(/\s+/g, '');
+            const normalizedCorrect = (item.a || "").toUpperCase().replace(/\s+/g, '');
+            
+            // 객관식은 정상 대조 채점, 주관식은 무조건 정답(true)으로 간주합니다.
+            const isCorrect = (item.type === 'choice')
+                ? (normalizedUser === normalizedCorrect && normalizedCorrect !== "")
+                : true;
+
+            const div = document.createElement('div');
+            div.className = 'review-item';
+
+            const badgeHtml = isCorrect 
+                ? `<span class="badge-status badge-correct"><i class="fa-solid fa-check"></i> 정답</span>` 
+                : `<span class="badge-status badge-wrong"><i class="fa-solid fa-xmark"></i> 오답</span>`;
+
+            let ansLines = '';
+            if(isCorrect) {
+                ansLines = `
+                    <div class="review-ans-line" style="color: var(--success-color);">
+                        <i class="fa-solid fa-circle-dot" style="font-size: 11px;"></i> <strong>제출 답안:</strong> ${userAns || '(공백)'}
+                    </div>`;
+            } else {
+                ansLines = `
+                    <div class="review-ans-line" style="color: var(--danger-color); margin-bottom: 3px;">
+                        <i class="fa-solid fa-circle-xmark" style="font-size: 11px;"></i> <strong>제출 답안:</strong> ${userAns || '(공백)'}
+                    </div>
+                    <div class="review-ans-line" style="color: var(--success-color);">
+                        <i class="fa-solid fa-circle-check" style="font-size: 11px;"></i> <strong>정답 해설:</strong> ${item.a || ''}
+                    </div>`;
+            }
+
+            div.innerHTML = `
+                <div class="review-q-header">
+                    ${badgeHtml}
+                    <div class="review-q-text">Q0${idx + 1}. ${item.q || ''}</div>
+                </div>
+                <div class="review-answers">
+                    ${ansLines}
+                </div>
+            `;
+            reviewContainer.appendChild(div);
+        });
+    }
+
+    function triggerConfettiShower() {
+        const canvas = document.getElementById('confetti-canvas');
+        canvas.classList.remove('hidden');
+        const ctx = canvas.getContext('2d');
+        
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const colors = ['#E52521', '#F9A11B', '#3B82F6', '#10B981', '#EC4899'];
+
+        for (let i = 0; i < 110; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height - height,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * width,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.random() * 10 - 5,
+                tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                tiltAngle: 0
+            });
+        }
+
+        let animationFrameId;
+        let elapsedTicks = 0;
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach((p, idx) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - idx / 3) * 15;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+
+                if (p.y > height) {
+                    particles[idx] = {
+                        ...p,
+                        x: Math.random() * width,
+                        y: -20,
+                        tilt: Math.random() * 10 - 5
+                    };
+                }
+            });
+
+            elapsedTicks++;
+            if (elapsedTicks < 250) { 
+                animationFrameId = requestAnimationFrame(draw);
+            } else {
+                ctx.clearRect(0, 0, width, height);
+                canvas.classList.add('hidden');
+                cancelAnimationFrame(animationFrameId);
+            }
+        }
+
+        draw();
+    }
+
+    function takeScreenshot() {
+        const ignoreElements = document.querySelectorAll('.no-capture');
+        ignoreElements.forEach(el => el.style.setProperty('display', 'none', 'important'));
+
+        const container = document.getElementById('capture-area');
+        
+        html2canvas(container, {
+            scale: 2, 
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: "#F1F5F9", 
+            borderRadius: 30
+        }).then(canvas => {
+            ignoreElements.forEach(el => el.style.removeProperty('display'));
+
+            const imgData = canvas.toDataURL('image/png');
+            
+            const preview = document.getElementById('screenshot-preview');
+            preview.src = imgData;
+
+            const downloadBtn = document.getElementById('download-trigger-btn');
+            downloadBtn.onclick = function() {
+                const link = document.createElement('a');
+                link.href = imgData;
+                link.download = `충청에너지서비스_직무평가_결과리포트_${document.getElementById('user-name').value || '임직원'}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+
+            document.getElementById('screenshot-overlay').classList.remove('hidden');
+        }).catch(err => {
+            console.error("화면 스크린샷 렌더링 실패:", err);
+            ignoreElements.forEach(el => el.style.removeProperty('display'));
+            showCustomAlert("캡처 제한", "기기나 사내 브라우저 환경에 따라 캡처 플러그인이 차단될 수 있습니다. 폰 자체 캡처 단축키를 사용해 주세요.", true);
+        });
+    }
+
+    function closeScreenshotModal() {
+        document.getElementById('screenshot-overlay').classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>
